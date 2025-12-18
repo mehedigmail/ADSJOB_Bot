@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>ADS JOB Earning</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Monetag Ads -->
+<script src='//libtl.com/sdk.js' data-zone='10332582' data-sdk='show_10332582'></script>
+
+<style>
+*{box-sizing:border-box;transition:.25s ease}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f2f2}
+
+/* HEADER */
+.header{
+ background:linear-gradient(135deg,#7b2ff7,#9f5cff);
+ color:#fff;padding:20px;border-radius:0 0 20px 20px
+}
+.status{display:flex;gap:15px;margin-top:10px;font-weight:bold;flex-wrap:wrap}
+
+/* TOTAL BALANCE */
+.balanceCard{
+ background:linear-gradient(135deg,#7b2ff7,#9f5cff);
+ margin:15px;padding:30px 20px;
+ border-radius:18px;text-align:center;color:#fff
+}
+.balanceCard small{letter-spacing:2px;opacity:.9}
+.balanceCard h1{font-size:42px;margin:10px 0 0}
+
+/* GRID */
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;padding:20px
+}
+.card{
+ background:#fff;border-radius:16px;
+ padding:28px 10px;text-align:center;
+ box-shadow:0 4px 8px rgba(0,0,0,.1);
+ cursor:pointer
+}
+.card i{
+ font-size:26px;background:#16a085;
+ color:#fff;padding:16px;border-radius:50%
+}
+.card:active{transform:scale(.96)}
+
+/* PAGE BOX */
+.box{
+ display:none;background:#fff;margin:20px;
+ padding:20px;border-radius:16px;
+ box-shadow:0 4px 8px rgba(0,0,0,.1);
+ animation:slideUp .35s ease
+}
+.fullBox{min-height:calc(100vh - 200px)}
+
+@keyframes slideUp{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* BUTTON */
+button{
+ width:100%;padding:12px;
+ background:#7b2ff7;color:#fff;
+ border:none;border-radius:10px;margin-top:10px
+}
+.backBtn{
+ background:#eee;color:#000;
+ padding:6px 14px;border-radius:20px;
+ width:auto;font-size:14px
+}
+
+/* INPUT */
+input,select{
+ width:100%;padding:10px;margin:6px 0;
+ border-radius:8px;border:1px solid #ccc
+}
+
+/* WATCH ANIMATION */
+.watchPulse{animation:pulse 1.2s infinite}
+@keyframes pulse{
+ 0%{box-shadow:0 0 0 0 rgba(123,47,247,.6)}
+ 70%{box-shadow:0 0 0 15px rgba(123,47,247,0)}
+ 100%{box-shadow:0 0 0 0 rgba(123,47,247,0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+ <h2>ADS JOB Earning</h2>
+ <div class="status">
+  <div>📺 Ads: <span id="ads">0</span>/100</div>
+  <div>👥 Refer: <span id="ref">0</span></div>
+ </div>
+</div>
+
+<!-- TOTAL BALANCE -->
+<div class="balanceCard">
+ <small>TOTAL BALANCE</small>
+ <h1>৳ <span id="bal">0.00</span></h1>
+</div>
+
+<!-- HOME -->
+<div class="grid">
+ <div class="card" onclick="openPage('jobBox')"><i class="fa-solid fa-briefcase"></i><p>Job</p></div>
+ <div class="card" onclick="openPage('referBox')"><i class="fa-solid fa-user-plus"></i><p>Refer</p></div>
+ <div class="card" onclick="openPage('withdrawBox')"><i class="fa-solid fa-wallet"></i><p>Withdraw</p></div>
+ <div class="card" onclick="openPage('historyBox')"><i class="fa-solid fa-clock-rotate-left"></i><p>History</p></div>
+ <div class="card" onclick="window.open('https://t.me/+-sCWryVvBNtiYWZl','_blank')"><i class="fa-brands fa-telegram"></i><p>Telegram</p></div>
+ <div class="card" onclick="window.open('https://www.facebook.com/share/17qNUuor2r/','_blank')"><i class="fa-solid fa-headset"></i><p>Support</p></div>
+</div>
+
+<!-- JOB -->
+<div id="jobBox" class="box fullBox">
+ <button class="backBtn" onclick="goHome()">⬅ Back</button>
+ <h3>📺 Ads Job</h3>
+ <p>৫ Ads = ১.৫৳ | ১০০ Ads = ৩০৳</p>
+ <p>Progress: <span id="job">0</span>/5</p>
+ <button class="watchPulse" onclick="watchAd()">▶ Watch Ad</button>
+</div>
+
+<!-- AD TIMER -->
+<div id="adBox" class="box fullBox">
+ <h2>Ad Running...</h2>
+ <h1 id="timer">15</h1>
+</div>
+
+<!-- REFER -->
+<div id="referBox" class="box fullBox">
+ <button class="backBtn" onclick="goHome()">⬅ Back</button>
+ <h3>👥 Refer</h3>
+ <p>Total Refer: <b><span id="refBox">0</span></b></p>
+ <input id="refLink" readonly>
+ <button onclick="copyRefer()">Copy Link</button>
+</div>
+
+<!-- WITHDRAW -->
+<div id="withdrawBox" class="box fullBox">
+ <button class="backBtn" onclick="goHome()">⬅ Back</button>
+ <h3>💸 Withdraw</h3>
+ <p>Min 100৳ + 5 Refer</p>
+ <select><option>Bkash</option><option>Nagad</option></select>
+ <input value="100" readonly>
+ <input id="number" placeholder="01XXXXXXXXX">
+ <button onclick="withdraw()">Withdraw</button>
+ <p id="wmsg"></p>
+</div>
+
+<!-- HISTORY -->
+<div id="historyBox" class="box fullBox">
+ <button class="backBtn" onclick="goHome()">⬅ Back</button>
+ <h3>📜 Withdraw History</h3>
+ <div>No history found</div>
+</div>
+
+<script>
+let balance=+localStorage.bal||0;
+let ads=+localStorage.ads||0;
+let job=+localStorage.job||0;
+let refer=+localStorage.refer||0;
+
+/* REFER */
+let rid=localStorage.rid||('R'+Math.floor(Math.random()*999999));
+localStorage.rid=rid;
+refLink.value=location.origin+location.pathname+'?ref='+rid;
+
+let r=new URLSearchParams(location.search).get('ref');
+if(r && r!==rid && !localStorage.refed){
+ localStorage.refed=1;
+ refer++; balance+=2;
+ localStorage.refer=refer; localStorage.bal=balance;
+}
+
+update();
+
+function update(){
+ bal.innerText=balance.toFixed(2);
+ document.getElementById('ads').innerText=ads;
+ document.getElementById('job').innerText=job;
+ ref.innerText=refer; refBox.innerText=refer;
+}
+
+/* NAV */
+function openPage(id){
+ document.querySelector('.grid').style.display='none';
+ document.querySelectorAll('.box').forEach(b=>b.style.display='none');
+ document.getElementById(id).style.display='block';
+}
+function goHome(){
+ document.querySelectorAll('.box').forEach(b=>b.style.display='none');
+ document.querySelector('.grid').style.display='grid';
+}
+
+/* WATCH AD + MONETAG */
+function watchAd(){
+ if(typeof show_10332582==="function"){
+  show_10332582();
+ }
+ openPage('adBox');
+ let t=15; timer.innerText=t;
+ let x=setInterval(()=>{
+  t--; timer.innerText=t;
+  if(t<=0){
+   clearInterval(x);
+   ads++; job++;
+   if(job>=5){balance+=1.5; job=0}
+   localStorage.ads=ads;
+   localStorage.job=job;
+   localStorage.bal=balance;
+   update(); openPage('jobBox');
+  }
+ },1000);
+}
+
+/* COPY */
+function copyRefer(){
+ refLink.select(); document.execCommand('copy');
+ alert('Link Copied');
+}
+
+/* WITHDRAW */
+function withdraw(){
+ if(balance<100||refer<5){
+  wmsg.innerText='❌ Min 100৳ + 5 Refer';
+  return;
+ }
+ balance-=100;
+ localStorage.bal=balance;
+ update();
+ wmsg.innerText='✅ Withdraw Request Sent';
+}
+</script>
+
+</body>
+</html>
